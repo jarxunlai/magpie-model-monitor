@@ -1,0 +1,1383 @@
+{
+  "digest": "3910a6041914fdcee18b55bbd7e210a1d59164087365d81e934023549a8b0a82",
+  "build": "2026-12-22T07:32:45.044Z",
+  "bankHash": "1968cc40427d4f6b437c7630975fe60e58eb010bd53ae15e325bf34eaaae7899",
+  "refHash": "d3d749df723de233549c136d1d7457de48daa812f30bc11455bb82a231a8dba5",
+  "dataVersion": "0.0.1797940686959",
+  "entries": [
+    {
+      "id": "claude-haiku-4.5",
+      "display": "claude-haiku-4.5",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "display": "claude-sonnet-4.6",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "oaipro": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-sonnet-5",
+      "display": "claude-sonnet-5",
+      "shared": [],
+      "family": "claude",
+      "count": 72,
+      "sources": {
+        "oaipro": 36,
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 72
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-4.6",
+      "display": "claude-opus-4.6",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "oaipro": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-4.7",
+      "display": "claude-opus-4.7",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-4.8",
+      "display": "claude-opus-4.8",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-5",
+      "display": "claude-opus-5",
+      "shared": [],
+      "family": "claude",
+      "count": 94,
+      "sources": {
+        "oaipro": 36,
+        "mono": 25,
+        "openrouter/anthropic": 33
+      },
+      "efforts": {
+        "default": 69,
+        "none": 25
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-fable-5.1",
+      "display": "claude-fable-5.1",
+      "shared": [],
+      "family": "claude",
+      "count": 49,
+      "sources": {
+        "mono": 49
+      },
+      "efforts": {
+        "low": 49
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-fable-5",
+      "display": "claude-fable-5",
+      "shared": [],
+      "family": "claude",
+      "count": 38,
+      "sources": {
+        "mono": 38
+      },
+      "efforts": {
+        "low": 38
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "display": "gemini-2.5-pro",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-3.1-pro-preview",
+      "display": "gemini-3.1-pro-preview",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "display": "gemini-3.5-flash",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "display": "gemini-3.6-flash",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "display": "gemini-3.7-flash",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "display": "gemini-3.8-flash",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "grok-4.5",
+      "display": "grok-4.5",
+      "shared": [],
+      "family": "grok",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "grok-4.6",
+      "display": "grok-4.6",
+      "shared": [],
+      "family": "grok",
+      "count": 36,
+      "sources": {
+        "mono": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-4o",
+      "display": "gpt-4o",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "glm-5.2",
+      "display": "glm-5.2",
+      "shared": [],
+      "family": "glm",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "glm-5.3",
+      "display": "glm-5.3",
+      "shared": [],
+      "family": "glm",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen3.8-max-0902",
+      "display": "qwen3.8-max-0902",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "minimal": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen3.8-27b",
+      "display": "qwen3.8-27b",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "kimi-k3",
+      "display": "kimi-k3",
+      "shared": [],
+      "family": "kimi",
+      "count": 36,
+      "sources": {
+        "openrouter/moonshotai": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "hy4-preview",
+      "display": "hy4-preview",
+      "shared": [],
+      "family": "hunyuan",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "muse-spark-1.2",
+      "display": "muse-spark-1.2",
+      "shared": [],
+      "family": "muse",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "default": 27,
+        "low": 9
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "muse-spark-1.3",
+      "display": "muse-spark-1.3",
+      "shared": [],
+      "family": "muse",
+      "count": 36,
+      "sources": {
+        "openrouter/unknown": 36
+      },
+      "efforts": {
+        "default": 14,
+        "low": 22
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "kimi-k2.8-preview",
+      "display": "kimi-k2.8-preview",
+      "shared": [],
+      "family": "kimi",
+      "count": 36,
+      "sources": {
+        "kimi-code-subscription": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 0,
+      "hits": 0
+    },
+    {
+      "id": "grok-4.7",
+      "display": "grok-4.7",
+      "shared": [],
+      "family": "grok",
+      "count": 36,
+      "sources": {
+        "openrouter/xai": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "mimo-v2.5",
+      "display": "mimo-v2.5",
+      "shared": [],
+      "family": "mimo",
+      "count": 36,
+      "sources": {
+        "openrouter/xiaomi/fp8": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "mimo-v2.5-pro",
+      "display": "mimo-v2.5-pro",
+      "shared": [],
+      "family": "mimo",
+      "count": 36,
+      "sources": {
+        "openrouter/xiaomi/fp8": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "display": "mimo-v2.6-flash",
+      "shared": [],
+      "family": "mimo",
+      "count": 36,
+      "sources": {
+        "openrouter/xiaomi/fp8": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "display": "mimo-v2.6-pro",
+      "shared": [],
+      "family": "mimo",
+      "count": 36,
+      "sources": {
+        "openrouter/xiaomi/fp8": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "step-5-preview",
+      "display": "step-5-preview",
+      "shared": [],
+      "family": "step",
+      "count": 36,
+      "sources": {
+        "stepfun-api": 36
+      },
+      "efforts": {
+        "default": 34,
+        "low": 2
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-5.5",
+      "display": "claude-opus-5.5",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6-luna",
+      "display": "gpt-6-luna",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openrouter/openai": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "glm-5.3-flashx",
+      "display": "glm-5.3-flashx",
+      "shared": [],
+      "family": "glm",
+      "count": 36,
+      "sources": {
+        "openrouter/z-ai/fp8": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "glm-5.3-flash",
+      "display": "glm-5.3-flash",
+      "shared": [],
+      "family": "glm",
+      "count": 36,
+      "sources": {
+        "openrouter/z-ai/fp8": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "display": "deepseek-v4.1-flash",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/deepseek": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "display": "deepseek-v4-flash",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/novita": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "display": "deepseek-v4-pro-0813",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/deepseek": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "display": "deepseek-v4-pro",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/novita": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "display": "deepseek-v4-flash-0731",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/novita": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 0
+    },
+    {
+      "id": "deepseek-v3.2",
+      "display": "deepseek-v3.2",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/novita": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6-sol",
+      "display": "gpt-6-sol",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "display": "claude-sonnet-5.5",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6-astra",
+      "display": "gpt-6-astra/6.1-sol",
+      "shared": [
+        "gpt-6-astra",
+        "gpt-6.1-sol"
+      ],
+      "family": "gpt",
+      "count": 216,
+      "sources": {
+        "openrouter/openai": 180,
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 72,
+        "xhigh": 72,
+        "max": 72
+      },
+      "groups": 4,
+      "hits": 4
+    },
+    {
+      "id": "gpt-5.4",
+      "display": "gpt-5.4",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "gpt-5.5",
+      "display": "gpt-5.5",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "display": "gpt-5.6-sol",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "display": "gpt-5.6-terra",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "display": "gpt-5.6-luna",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openai/direct": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "seed-2.0-mini",
+      "display": "seed-2.0-mini",
+      "shared": [],
+      "family": "seed",
+      "count": 36,
+      "sources": {
+        "openrouter/seed/fp8": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "seed-2.0-lite",
+      "display": "seed-2.0-lite",
+      "shared": [],
+      "family": "seed",
+      "count": 36,
+      "sources": {
+        "openrouter/seed/fp8": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen3.8-omni-flash",
+      "display": "qwen3.8-omni-flash",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/alibaba": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "seed-2.1-turbo",
+      "display": "seed-2.1-turbo",
+      "shared": [],
+      "family": "seed",
+      "count": 36,
+      "sources": {
+        "openrouter/seed/fp8": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen3.8-flash",
+      "display": "qwen3.8-flash",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/alibaba": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 1
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "display": "claude-haiku-5.5",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "muse-wonder",
+      "display": "muse-wonder",
+      "shared": [],
+      "family": "muse",
+      "count": 36,
+      "sources": {
+        "openrouter/meta": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "display": "deepseek-v4.1-flash-1017",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/deepseek": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "display": "kimi-k3.1-pro",
+      "shared": [],
+      "family": "kimi",
+      "count": 36,
+      "sources": {
+        "openrouter/moonshotai/mxfp4": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "display": "gemini-3.5-flash-lite",
+      "shared": [],
+      "family": "gemini",
+      "count": 36,
+      "sources": {
+        "openrouter/google-ai-studio": 36
+      },
+      "efforts": {
+        "minimal": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "display": "minimax-m3.1-flash",
+      "shared": [],
+      "family": "minimax",
+      "count": 36,
+      "sources": {
+        "openrouter/minimax": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "display": "gpt-6.1-terra",
+      "shared": [],
+      "family": "gpt",
+      "count": 36,
+      "sources": {
+        "openrouter/openai": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "muse-ember",
+      "display": "muse-ember",
+      "shared": [],
+      "family": "muse",
+      "count": 36,
+      "sources": {
+        "openrouter/meta": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-fable-5.2",
+      "display": "claude-fable-5.2",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-4-carbon",
+      "display": "gemini-4-carbon",
+      "shared": [],
+      "family": "gemini",
+      "count": 144,
+      "sources": {
+        "openrouter/google-vertex/us": 72,
+        "openrouter/google-ai-studio": 36,
+        "openrouter/google-vertex/global": 36
+      },
+      "efforts": {
+        "low": 144
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-4-argon",
+      "display": "gemini-4-argon",
+      "shared": [],
+      "family": "gemini",
+      "count": 144,
+      "sources": {
+        "openrouter/google-vertex/us": 72,
+        "openrouter/google-ai-studio": 36,
+        "openrouter/google-vertex/global": 36
+      },
+      "efforts": {
+        "low": 144
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "display": "gemini-4-hydrogen",
+      "shared": [],
+      "family": "gemini",
+      "count": 144,
+      "sources": {
+        "openrouter/google-vertex/global": 72,
+        "openrouter/google-ai-studio": 36,
+        "openrouter/google-vertex/us": 36
+      },
+      "efforts": {
+        "low": 144
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "display": "gpt-6.2-sol",
+      "shared": [],
+      "family": "gpt",
+      "count": 108,
+      "sources": {
+        "openrouter/openai": 108
+      },
+      "efforts": {
+        "low": 36,
+        "xhigh": 36,
+        "max": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "display": "gpt-6.2-astra",
+      "shared": [],
+      "family": "gpt",
+      "count": 108,
+      "sources": {
+        "openrouter/openai": 108
+      },
+      "efforts": {
+        "low": 36,
+        "xhigh": 36,
+        "max": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-4-neon",
+      "display": "gemini-4-neon",
+      "shared": [],
+      "family": "gemini",
+      "count": 144,
+      "sources": {
+        "openrouter/google-vertex/global": 72,
+        "openrouter/google-ai-studio": 36,
+        "openrouter/google-vertex/us": 36
+      },
+      "efforts": {
+        "low": 144
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "hy4",
+      "display": "hy4",
+      "shared": [],
+      "family": "hunyuan",
+      "count": 36,
+      "sources": {
+        "openrouter/tencent/fp4": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "hy4-flash",
+      "display": "hy4-flash",
+      "shared": [],
+      "family": "hunyuan",
+      "count": 36,
+      "sources": {
+        "openrouter/tencent/fp8": 36
+      },
+      "efforts": {
+        "none": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "glm-5.4",
+      "display": "glm-5.4",
+      "shared": [],
+      "family": "glm",
+      "count": 36,
+      "sources": {
+        "z-ai-coding-plan-subscription": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "swe-2.1",
+      "display": "SWE-2.1",
+      "shared": [],
+      "family": "swe",
+      "count": 36,
+      "sources": {
+        "devin-cli-subscription": 36
+      },
+      "efforts": {
+        "max": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen4-max",
+      "display": "qwen4-max",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/alibaba": 36
+      },
+      "efforts": {
+        "minimal": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "step-5",
+      "display": "step-5",
+      "shared": [],
+      "family": "step",
+      "count": 36,
+      "sources": {
+        "openrouter/stepfun/fp8": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "ergo-1.0",
+      "display": "ergo-1.0",
+      "shared": [],
+      "family": "ergo",
+      "count": 36,
+      "sources": {
+        "openrouter/amazon-bedrock/global": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "minimax-m4",
+      "display": "minimax-m4",
+      "shared": [],
+      "family": "minimax",
+      "count": 36,
+      "sources": {
+        "openrouter/minimax": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "display": "qwen4-35b-a3b",
+      "shared": [],
+      "family": "qwen",
+      "count": 36,
+      "sources": {
+        "openrouter/alibaba": 36
+      },
+      "efforts": {
+        "minimal": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "muse-ember-1.1",
+      "display": "muse-ember-1.1",
+      "shared": [],
+      "family": "muse",
+      "count": 36,
+      "sources": {
+        "openrouter/meta": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "display": "gpt-6.3-astra",
+      "shared": [],
+      "family": "gpt",
+      "count": 108,
+      "sources": {
+        "openrouter/openai": 108
+      },
+      "efforts": {
+        "low": 36,
+        "xhigh": 36,
+        "max": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "display": "deepseek-v4.1-flash-1214",
+      "shared": [],
+      "family": "deepseek",
+      "count": 36,
+      "sources": {
+        "openrouter/deepseek": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "gemini-helium",
+      "display": "gemini-helium",
+      "shared": [],
+      "family": "gemini",
+      "count": 144,
+      "sources": {
+        "openrouter/google-ai-studio": 144
+      },
+      "efforts": {
+        "low": 144
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-opus-5.6",
+      "display": "claude-opus-5.6",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "claude-sonnet-5.6",
+      "display": "claude-sonnet-5.6",
+      "shared": [],
+      "family": "claude",
+      "count": 36,
+      "sources": {
+        "openrouter/anthropic": 36
+      },
+      "efforts": {
+        "default": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "mistral-5-flash",
+      "display": "mistral-5-flash",
+      "shared": [],
+      "family": "mistral",
+      "count": 36,
+      "sources": {
+        "openrouter/mistral/zdr": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "mistral-5-nano",
+      "display": "mistral-5-nano",
+      "shared": [],
+      "family": "mistral",
+      "count": 36,
+      "sources": {
+        "openrouter/mistral/zdr": 36
+      },
+      "efforts": {
+        "low": 36
+      },
+      "groups": 2,
+      "hits": 2
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "display": "kimi-k3.2-flash",
+      "shared": [],
+      "family": "kimi",
+      "count": 72,
+      "sources": {
+        "kimi-code-subscription": 72
+      },
+      "efforts": {
+        "low": 36,
+        "max": 36
+      },
+      "groups": 2,
+      "hits": 2
+    }
+  ],
+  "holdout": {
+    "commit": "fec1f13a4a747eddbe6b787dd07d4d70a6eb5c08",
+    "groups": 180,
+    "complete": 178,
+    "top1": 166,
+    "top3": 174,
+    "firstComplete": 109,
+    "firstHit": 101,
+    "high": 152,
+    "highMiss": 1
+  }
+}

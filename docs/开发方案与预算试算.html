@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>逐账号模型检测 · Magpie 开发方案</title>
+<style>
+:root{--ink:#1c3140;--navy:#123644;--green:#006f62;--muted:#536c78;--rule:#d5e2e4;--wash:#f3f7f8;--sky:#e7f3f0}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei UI",sans-serif}aside{width:248px;position:fixed;inset:0 auto 0 0;background:var(--navy);color:white;overflow:auto;padding:33px 18px}.brand{display:flex;align-items:center;font-size:20px;font-weight:650;letter-spacing:.2px;gap:10px;padding:0 12px}.bars{display:flex;gap:4px;align-items:center}.bars i{display:block;background:#7bddc1;width:4px;height:15px;border-radius:4px}.bars i:nth-child(2){height:26px}.bars i:nth-child(3){height:9px}.eyebrow{font-size:12px;letter-spacing:1.7px;color:#96b6c0;margin:24px 12px 12px}.nav a{font-size:14px;display:block;text-decoration:none;color:#deebf1;line-height:1.55;margin:2px 0;padding:9px 12px;border-radius:6px}.nav a:hover,.nav a.active{color:#fff;background:#245666}.foot{border-top:1px solid #396070;margin:28px 12px;padding:16px 0;color:#b8ced6;font-size:13px}
+main{margin-left:248px;padding:36px clamp(20px,4vw,76px) 90px;max-width:1550px}article,.calc{background:white;padding:clamp(22px,3.2vw,54px);border:1px solid var(--rule);border-radius:12px;margin:20px 0 0;box-shadow:0 4px 15px #1d3a4804}header .topline{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--green);font-weight:600}h1{font-size:clamp(27px,3.2vw,43px);letter-spacing:-.8px;line-height:1.33;margin:16px 0}header p,.hint{color:var(--muted);margin:5px 0 10px}h2{font-size:24px;border-top:1px solid var(--rule);margin:44px 0 16px;padding-top:32px;line-height:1.5}h3{font-size:19px;margin:28px 0 8px}article>h2:first-child,.calc h2{margin-top:0;padding-top:0;border:0}p{margin:10px 0 16px}b,strong{font-weight:650}ul,ol{padding-left:1.5em}li{margin-bottom:8px}a{color:var(--green);text-underline-offset:3px}code{font: .9em/1.6 Consolas,monospace;color:#144e61;background:#edf4f6;overflow-wrap:anywhere;padding:1px 4px;border-radius:3px}pre{padding:18px 22px;overflow:auto;border:1px solid #e1e9ea;background:#f5f9fa;border-radius:8px;line-height:1.5}pre code{background:none;padding:0;white-space:pre}
+.tablebox{overflow:auto;border:1px solid var(--rule);border-radius:8px;margin:14px 0 22px}table{width:100%;min-width:570px;font-size:14px;border-collapse:collapse;line-height:1.75;text-align:left}td,th{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}th{background:#eaf2f4;color:#234755;font-weight:650}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#fafcfc}td:first-child{font-weight:600;min-width:8em;color:#21495a}#checks td:first-child{min-width:4.2em;white-space:nowrap}#checks td:nth-child(2){width:36%}
+.calc{background:#fff;padding:26px 32px}.calc h2{font-size:21px;margin:0 0 4px}.hint,.calc>p{font-size:14px}.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}label{font-size:14px;font-weight:600;color:var(--muted)}input,select{background:white;display:block;border:1px solid #b5cbcf;border-radius:6px;width:100%;margin-top:5px;height:40px;color:var(--ink);padding:0 10px;font:16px "Segoe UI","Microsoft YaHei UI",sans-serif}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}button{border-radius:6px;border:1px solid #a9cbca;background:white;color:#006358;padding:6px 12px;font-family:inherit;cursor:pointer}button:hover,button.chosen{background:var(--green);color:white;border-color:var(--green)}.result{margin-top:18px;background:var(--sky);border-radius:7px;padding:13px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;color:#0b6154}.result.warn{background:#fcf1df;color:#85470a}.result b{font-size:26px;font-variant-numeric:tabular-nums}.result span{font-size:14px}.calc small{display:block;color:var(--muted);margin-top:10px;font-size:13px}
+aside{scrollbar-width:thin;scrollbar-color:#416778 var(--navy)}button{font-size:14px;line-height:1.5}
+@media(min-width:1001px) and (max-height:800px){aside{padding:20px 18px}.nav a{padding:7px 12px}.foot{margin:19px 12px 0;padding:12px 0}.eyebrow{margin-top:15px}}
+@media(max-width:1000px){aside{width:100%;position:static;padding:12px 20px}.brand{padding:0;font-size:18px}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap}.eyebrow,.foot{display:none}main{margin-left:0;padding:26px 18px}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.calc,article{padding:18px 15px}main{padding:18px 10px}h2{font-size:21px}.inputs{gap:10px}.bar{gap:6px}body{font-size:15px}}
+@media print{body{background:white;font-size:10.5pt}main{padding:0;margin:0}aside,.calc{display:none}article{border:0;padding:0;box-shadow:none}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}.tablebox,pre{overflow:visible}table{min-width:0;font-size:9pt}td,th{padding:6px}a{color:inherit}#checks{break-before:page}}
+</style></head><body>
+<aside><div class="brand"><span class="bars"><i></i><i></i><i></i></span>Magpie</div><div class="eyebrow">开发方案　/　V0.1</div><nav class="nav" id="nav"></nav><div class="foot">2026 年 12 月 25 日<br>桌面版 0.1.7325<br>规划稿 · 未接入模型</div></aside>
+<main><header id="top"><div class="topline"><span>MAGPIE　/　独立页面插件</span><span>开发前评审　·　2026.12.25</span></div><h1>逐账号模型检测插件</h1><p>每一次检测都要核实实际作答的账号。分开呈现模型指纹、任务表现和接口状态。</p></header>
+<section class="calc" id="try"><h2>先试算一批要发多少次请求</h2>
+<p class="hint">离线演示，使用模拟数据作为初值。只做乘法，不连接网关。每个账号分别选择等量模型，默认每个模型一个推理档位。</p>
+<div class="inputs">
+<label>已选账号数<input id="n" type="number" min="1" max="1000" value="5"></label>
+<label>每账号模型数<input id="m" type="number" min="1" max="1000" value="1"></label>
+<label>每模型档位数<input id="e" type="number" min="1" max="20" value="1"></label>
+</div><div class="bar" id="modes"><button data-count="1">检查连接</button><button data-count="3">单轮指纹</button><button class="chosen" data-count="4">快测</button><button data-count="6">双轮指纹</button><button data-count="7">指纹与快测</button><button data-count="8">能力详测</button><button data-count="9">三轮指纹</button><button data-count="12">分词器探测</button><button data-count="13">综合复测</button></div>
+<div class="result" id="result" aria-live="polite"><b id="count"></b><span id="formula"></span><span id="verdict"></span></div>
+<small>不含元数据查询、网关内部重试或后续复测。v0.5.2 起插件不设单批和每日次数上限。请按实际费用和供应商额度选择范围。</small></section>
+<article id="plan"><h2 id="01-要解决的问题">01　要解决的问题</h2>
+<p>用户可以在 Magpie 里选中任意可见账号，指定它支持的模型，独立发起一次检测。每一项成绩都能回看本次请求实际经过的账号、测试条件、评分依据和同账号的历史参照。批量检测时，一个账号失败不连累其他账号，也不能让另一个账号替它交卷。</p>
+<p><strong>首版优先级</strong>依次为账号归属可靠、结果可复核、成本可控、能力评估可重复。先交付手动检测和逐账号历史。定时巡检在验证误报率之后开放。插件只读宿主配置，不改路由，不自动启停账号，不拦截日常对话。</p>
+<h3 id="用户得到的三个答案">用户得到的三个答案</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>用户问题</th>
+<th>检测依据</th>
+<th>合适的表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这次测的真是我选的账号吗？</td>
+<td>目录里的账号标识、每次请求的独立会话、网关完成后的尝试记录</td>
+<td>已核对、无法核对、路由不符</td>
+</tr>
+<tr>
+<td>对方的回答更像哪个模型？</td>
+<td>同一版本 Dubias 参考库的数值指纹，样本数和候选差距</td>
+<td>库内候选一致、候选不一致、库外或证据不足</td>
+</tr>
+<tr>
+<td>它现在还能做好我的任务吗？</td>
+<td>同一账号与条件下的正确率、错误类型、复测与历史基线</td>
+<td>基线积累中、未发现明显下降、需要复测、复测仍偏低</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个答案独立展示。网关核对只能到达 Magpie 看到的账号或密钥。单个中转密钥后面如果还有私有账号池，插件无法识别池内个人账号。指纹也无法证明上游真实权重、故意换模或实际内部推理预算。</p>
+<h3 id="账号目录与路由示例">账号目录与路由示例</h3>
+<p>下表以模拟目录说明检测规则。实际条目随可见账号和模型配置变化。</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>示例场景</th>
+<th>对设计的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号目录</td>
+<td>同一目录包含登录账号与 API 密钥</td>
+<td>两种类型都需要支持，不能只靠有额度卡片的订阅账号</td>
+</tr>
+<tr>
+<td>启用状态</td>
+<td>部分账号处于关闭状态</td>
+<td>完整展示 8 条，关闭项默认跳过，另设明确的单次手动入口</td>
+</tr>
+<tr>
+<td>身份区分</td>
+<td>两个账号的显示名相同，标识不同</td>
+<td>列表带本地短编号，改名和同名不影响归属</td>
+</tr>
+<tr>
+<td>模型目录</td>
+<td>同一个账号可调用多种型号</td>
+<td>默认每个选中账号指定一个模型，不自动跑全部组合</td>
+</tr>
+<tr>
+<td>同供应商配对</td>
+<td>同一供应商只有一个启用的账号</td>
+<td>先用隔离网关构造 A/B 交叉验证，真实同供应商双账号留作独立验收</td>
+</tr>
+<tr>
+<td>路由查询</td>
+<td>新会话查询返回空路由</td>
+<td>证明查询入口可访问。付费请求返回的实际账号字段还需验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="明确的交付边界">明确的交付边界</h3>
+<ul>
+<li><strong>第一版 v0.1</strong> 交付账号选择、试算、手动单测与批测、逐请求路由核对、数字指纹、四道动态快测、结果历史、取消和脱敏导出。</li>
+<li><strong>第二版 v0.2</strong> 增加标准套题、历史基线、跨账号配对、异常复测、网关参数诊断和校准报告。</li>
+<li><strong>第三版 v0.3</strong> 仅对主动加入的账号运行预算内巡检。后续按需求增加真实编程测试、分布检验和 Agent 环境诊断。</li>
+<li>本轮只交付开发方案、验收矩阵和离线阅读版。开发前不安装插件、不创建网关密钥、不启用收费巡检。</li>
+</ul>
+<h2 id="02-用户流程与界面">02　用户流程与界面</h2>
+<h3 id="账号总览">账号总览</h3>
+<p>页面主表一行对应一个账号或一条密钥。首屏展示供应商、脱敏标签、账号类型、本地编号、开关状态、可选模型、上次核对时间与结果。标题区报告可见、可选、跳过、已完成和待核对的条目数。默认按供应商分组，展开后始终保留账号行。</p>
+<ol type="1">
+<li><strong>选择账号</strong>。支持单个、勾选多个、按供应商全选、全部启用项。列表筛选改变时保留选择，同时显示隐藏的已选项数。刷新后新增账号不得自动加入已有计划。</li>
+<li><strong>指定模型</strong>。同款横向比较使用模型交集，交集为空则解释原因。也允许分别选模型，但标为独立体检，不能对不同模型给出账号优劣结论。模型名跨供应商只作候选匹配，别名映射要留痕。</li>
+<li><strong>选择检测</strong>。显示预计模型请求数、输出上限、估价或价格未知、每账号条件以及跳过原因。首次不预选任何账号。没有点击执行前只读目录，模型请求为零。</li>
+<li><strong>执行与取消</strong>。同一账号串行，默认全局并发 2。按题轮转不同账号，避免先把某一账号整批跑完。显示排队、请求中、核对路由、已评分、失败、取消。单账号可取消或重测，不重发整批。</li>
+<li><strong>查看结果</strong>。顶部先看账号归属，其次是能力与指纹，最后是延迟、用量和费用。点开单题查看期望值、结构化判分原因、实际出站档位、包含几次网关尝试、样本是否进入统计。默认不保存完整回复。</li>
+</ol>
+<h3 id="三类结果页">三类结果页</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>主要内容</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号详情</td>
+<td>同一账号不同模型和档位分栏，历史趋势有样本数和基线版本</td>
+<td>复测、查看失败项、设定已核实的健康参考期</td>
+</tr>
+<tr>
+<td>账号对比</td>
+<td>同一批题逐行对齐，正确、错误、格式错误、无效和未支持分别计数</td>
+<td>看配对差异、只复测有差异的题类、查看参数偏差</td>
+</tr>
+<tr>
+<td>运行记录</td>
+<td>计划数、实际发送、网关尝试、有效样本、跳过与未核对、取消、消耗</td>
+<td>查看证据、脱敏导出、按账号或日期清理</td>
+</tr>
+</tbody>
+</table></div>
+<p>例一，选 A 后网关返回 B 的成功回答。界面显示“请求指定 A，网关记录为 B，本题未计分”，A 和 B 的能力历史均不更新。例二，A 收到 429，B 正常。A 显示“当前限流”，B 照常计分。例三，A 的指纹候选仍一致但工具参数连续出错。提示“工具调用复测仍偏低”，不显示换模指控。</p>
+<h2 id="03-逐账号检测的技术契约">03　逐账号检测的技术契约</h2>
+<h3 id="目录与稳定身份">目录与稳定身份</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>调用</th>
+<th>用途</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/hello</code></td>
+<td>发现并确认本机网关与版本。优先宿主提供的地址，备用回环端口探测须验证身份</td>
+<td>地址不可信或类型不符，停止，不向其他端口盲发</td>
+</tr>
+<tr>
+<td><code>GET /v1/magpie/accounts?models=full</code></td>
+<td>读取授权范围内的登录账号、密钥及模型元数据</td>
+<td>不支持 full 时才回退 models=1。权限拒绝时说明范围，不绕过</td>
+</tr>
+<tr>
+<td><code>GET /v1/magpie/accounts?models=1</code></td>
+<td>兼容只返回模型后缀的形态。按供应商补成完整 ID，严格比对</td>
+<td>没有账号标识或模型列表的行显示缺失原因</td>
+</tr>
+<tr>
+<td><code>GET /v1/models</code></td>
+<td>仅补充模型能力信息。不能代替账号目录</td>
+<td>元数据缺失标记未知，不能推断所有账号都支持该模型</td>
+</tr>
+<tr>
+<td><code>GET /v1/magpie/route?session=…</code></td>
+<td>按插件临时生成的会话查单次路由与尝试</td>
+<td>空、超时、被隐藏时记录证据不足，禁止用时间邻近请求补全</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>账号源标识来自宿主的 <code>provider + kind + id</code>，转成按本机安装隔离的带密钥摘要作为内部 <code>account_ref</code>，使用标准库 HMAC-SHA256 和无歧义字段序列。安装密钥留在本地受保护存储。短编号只用于显示，冲突时扩展长度，表关联使用完整值。</li>
+<li>仅在内存保留宿主原始 <code>pin</code> 和一次运行的反查表，不从邮箱、显示名、排序位置、密钥尾号或用户输入拼接。目录重复标识、缺字段或冲突时拒绝相关行，其他行可继续。</li>
+<li>重命名且 ID 不变时保留历史。替换密钥、换供应商或重新登录导致 ID 变化时建立新记录，旧历史标记离线。稳定 ID 被宿主复用时无法仅凭名字识别，提供手动分割历史的入口。</li>
+<li>一条 <code>on=false</code> 的记录仍可能被宿主接受指定请求。默认批量和定时任务排除它。仅允许对明确选择的关闭项进行一次性手动测试，执行前单独说明潜在消耗，宿主拒绝时保持拒绝，不修改开关。</li>
+<li>目录有权限限制时总数注明“当前授权可见”。无账号的本地模型及 <code>auto/</code>、<code>group/</code> 路由只可另做端点诊断，不进入任何个人账号记录。</li>
+</ul>
+<h3 id="请求回读与判定">请求、回读与判定</h3>
+<pre class="text"><code>刷新目录 → 冻结本批选项、测试版本、预算与账号映射
+    ↓
+每发一题前复核账号、开关、模型和预算 → 不符合则跳过
+    ↓
+本机网关 POST → 独立 session + 指定账号 pin + 完整模型 ID
+    ↓
+接收并校验响应结束事件 → 用该 session 回读 route
+    ↓
+校验所有尝试、成功账号、模型和条件 → 归属不明或不符则隔离
+    ↓
+评分 → 保存脱敏证据 → 更新本账号本条件的有效样本</code></pre>
+<ol type="1">
+<li>每个模型请求使用新的随机 <code>X-Magpie-Session</code>，控制在 128 字节以内。并发题、重试、不同账号和复测都不复用。只传自建题目，不带历史会话、前次响应 ID 或真实业务材料。</li>
+<li>显式传 <code>X-Magpie-Account: encodeURIComponent(pin)</code>，由后端对原始值编码一次。请求体指定完整 <code>provider/model</code>。本机按照官方集成文档使用独立应用标识 <code>magpie-model-monitor</code>，不需要读取上游 Key。受限网关按宿主权限运行。</li>
+<li>首先完成 Responses 与 Chat Completions 两个适配器，再验证 Anthropic Messages。按实际能力选定协议，运行中禁止静默改为其他协议、模型、账号或推理强度。只支持原生 Gemini 等其他协议的组合列出限制，单独适配与验收。</li>
+<li>读取完整响应和流式结束标识。以会话查询路由，必要时使用 <code>after</code> 与 <code>wait</code> 有界等待，建议总等候 8 秒。只读复查不重发模型请求。核对返回会话、请求模型、路由 ID、完成状态及尝试明细，防止并发串单。ID 可能为 64 位整数，解析时保留十进制原值。</li>
+<li>只有 <code>route.done</code> 为真、请求和最后一次尝试均成功、无失败标记、所有尝试的 <code>account</code> 都等于目标原始 pin，且模型及协议符合计划时，才能进入该账号的可比样本。严格模式下多次同账号尝试可保留结果并标注重试，剔除出首发性能统计。尝试列表为空、缺任一账号、存在跨账号尝试或最终账号不符时禁止计入。</li>
+<li>将 <code>asked</code>、<code>tries[].model</code>、<code>wire</code>、<code>served</code>、<code>asked_effort</code>、实际 <code>effort</code> 与服务层级分开看。别名只有经过明确映射才可等价处理。未声明实际型号时标“上游未报告”。网关出站档位缺失时不计入固定档位基线，显式不符时标“条件变化”。<code>wire</code> 是出站模型标识，接口协议由适配器另记。</li>
+<li>若调用权限令 <code>tries[].account</code> 为空，或路由暂时查不到，显示“已指定，未核实”。仅保留本次任务的诊断记录，绝不按目标账号猜测。首个样本出现权限遮蔽或路由冲突就暂停该目标余下付费题，避免无效消耗。</li>
+</ol>
+<p><strong>计分必须同时满足</strong>归属已核实、条件可比、传输完整、该项目受支持。网关错误、模型拒答、答题错误、格式错误、能力未支持和参数被改写分别保存。遇到有效拒答需展示并计入任务未通过，不能借“无效”排除失败。首版不承诺凭路由记录识别供应商内部隐蔽换模。</p>
+<h2 id="04-检测内容与评分">04　检测内容与评分</h2>
+<h3 id="借鉴-dubias-的部分">借鉴 Dubias 的部分</h3>
+<p>参考 <a href="https://lm.ikale.io/#/">在线检测站</a> 当前构建 <code>fec1f13a</code>、<a href="https://lm.ikale.io/docs/sdk">SDK 文档</a>和<a href="https://lm.ikale.io/docs/sdk/data">数据加载说明</a>。保留分样本进度、有效数字数、候选排名、参考库版本和结果解释。主要新增账号矩阵、共享题组、逐题路由核对和历史复测。</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>采用方式</th>
+<th>设计原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成挑战</td>
+<td>锁定 <code>lmfpd-sdk</code> 兼容版本，按比较批次调用 <code>generateChallenges(3)</code>，每题要求 292–332 个 1–355 的整数</td>
+<td>同批账号使用相同三题、语言与顺序，新批次重新随机</td>
+</tr>
+<tr>
+<td>发出请求</td>
+<td>插件自行调用 Magpie，按 SDK 当前协议规则构造题目，每题独立固定账号</td>
+<td>便于核对归属、限流、取消和预算，避免直接交给黑盒批量请求</td>
+</tr>
+<tr>
+<td>离线评分</td>
+<td>后台复用 <code>loadDetector({source: 本地目录})</code>，按题号提交 <code>{text, expected_count}</code> 给 <code>analyze</code></td>
+<td>账户信息、题目与回复不发送到检测网站或网站代理</td>
+</tr>
+<tr>
+<td>参考数据</td>
+<td>单独管理 <code>unified_bank.json</code>、<code>shared_detector.bin</code> 及版本清单，校验兼容性与摘要，原子切换，保留上一可用版本</td>
+<td>SDK 安装包不含参考库。批次内固定版本，避免运行中自动更新改变判分</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>显示有效样本数、Top 3 候选、前两名差距和库内置信度。记录 SDK、参考库构建时间与内容摘要</td>
+<td>同源算法的多个插件不能按多份独立证据投票</td>
+</tr>
+<tr>
+<td>手动输入</td>
+<td>后续可粘贴离线样本验算，标记“外部样本，账号未核实”</td>
+<td>提供与网站结果交叉检查的入口，不污染账号历史</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>状态判读</strong>。三份已核实样本完整、SDK 给出校准结果、目标明确在库中，才展示匹配方向。部分样本、无置信度、序列异常、未收录、近似并列、SDK 与库版本不匹配分别说明。近似并列阈值先用 1 个百分点作为显示规则，校准之前不据此告警。库内置信度不等于账号正常率或真实模型身份概率。</p>
+<p><strong>数据更新</strong>。推荐首次使用时明确选择安装已校验的本地数据包，或从固定发布源获取。下载失败保留旧版并显示日期。没有本地库则只关闭指纹模块，在发请求前提示，快测可独立使用。禁止运行时隐式更新。算法、数据和第三方依赖的再分发条件在打包前分别核对。</p>
+<p><strong>可选增强</strong>。Dubias 网站还有分词器探测，文档估计约增加 12 个短请求，SDK 不提供该功能。首版关闭，日后另列预算。哪怕分词器相同也不能证明身份。WhichModel 的 MMD 分布检验另设深度研究模式，先做同端点对照，不纳入日常巡检和首版依赖。</p>
+<h3 id="自研能力测试">自研能力测试</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>任务和出题方式</th>
+<th>可执行验收条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>组合推理，明确可按形状预选数量，改变数量和目标口味</td>
+<td>两个独立求解器一致才发布。整数完整匹配，标准答案 21 时，121、210、否定句均不能通过</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>条件约束与排序，随机生成前后依赖与限制</td>
+<td>求解器验证可解性。多解时逐条检查合法性，不要求碰巧等于一种排列</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>模拟数据表，按条件筛选、去重、分组、聚合</td>
+<td>用本地参考实现检验分组键、缺失规则和数值容差，固定是否要求排序</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>多条件指令与 JSON 提取</td>
+<td>严格解析完整结果，分别记录格式、字段类型、漏项、额外项和语义正确性</td>
+</tr>
+<tr>
+<td>S1–S4</td>
+<td>上述四类各加一道经难度分层的变体</td>
+<td>组成八道核心题。同批同题、同条件对照，复测换等难度参数</td>
+</tr>
+<tr>
+<td>T1–T2</td>
+<td>模拟工具的名称、实参、应调用或应拒绝的选择</td>
+<td>只验证协议事件与参数，不执行外部工具。未声明支持的账号单独列为未支持</td>
+</tr>
+<tr>
+<td>C1–C2</td>
+<td>合成上下文，在不同位置放入可核验信息和干扰项</td>
+<td>验证目标字段，记录实际输入长度与截断。超出窗口时跳过，不能按错误归因</td>
+</tr>
+</tbody>
+</table></div>
+<p>快测含 Q1–Q4。标准版含 8 道核心题、2 道工具题、2 道上下文题，可另加 3 道指纹挑战。题库按模板、种子、难度、生成器与评分器版本管理。生成时过滤歧义、无解或不满足难度要求的题。保留少量固定锚点题校准难度，轮换其余变体。不能用一次四题的结果宣布账号“降智”。</p>
+<p>选择严格输出时，包含多余文字列为格式不符，计入该任务未通过，同时单列内容是否可判。开放回答无法可靠解析时记为需核对，并展示覆盖率。模型明确答错、拒答和未遵守声明支持的输出格式都保留在任务表现里。网络失败、服务限流、协议不支持不进入能力分母。</p>
+<h3 id="后续编程与-agent-评测">后续编程与 Agent 评测</h3>
+<ol type="1">
+<li>先用可离线复核的 SQL 查询、固定接口的数据转换和补丁文本比对验证评价方式。后续加入 Python、JavaScript、R 的隐藏测试。生成代码只进入独立、无网络、无私人文件、受时限与内存限制的隔离环境。隔离不可用时明确关闭执行。</li>
+<li>单独建立 Agent 层实验，分别运行空上下文、固定工具集和真实客户端的标准化样例，隔离提示词、工具定义和历史压缩影响。禁止自动读取工作会话或项目源码。</li>
+<li>SVG 或视觉裁判作为独立专题。固定裁判版本、提示词和渲染配置，不把视觉分数代入编程正确率。</li>
+</ol>
+<h2 id="05-从一次答错到可信预警">05　从一次答错到可信预警</h2>
+<h3 id="分组与对照">分组与对照</h3>
+<ul>
+<li>能力基线按安装范围、账号、供应商、模型、出站档位、协议、服务层级、采样参数、输出上限、提示配置、题库与评分器版本分组。不同账号、档位和题库不自动混算。请求与实际不一致时隔离。</li>
+<li>指纹历史另按检测算法和参考库版本分组。升级参考库不必重置数学题历史。历史图标记断点，不跨不可比条件画连续趋势。</li>
+<li>横向比较时唯一有意变化的量应是账号。供应商、实际模型、档位和协议不同则只并排展示。只比较双方都有效且同题的配对，报告配对数、A 独对、B 独对、双方均对/均错及排除原因。</li>
+<li>纵向比较使用同一账号自身健康期，保留固定参考期和近期趋势两条线。出现异常后先冻结健康参照，未经复核的低分不滚入健康基线。用户可重设参考期，保留上次版本和原因。</li>
+</ul>
+<h3 id="指标与决策">指标与决策</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>计算或规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行覆盖</td>
+<td>计划、跳过、已发、已收、已核实、可判定各自计数。未发送、在途取消、响应未知不伪装成通过</td>
+</tr>
+<tr>
+<td>能力</td>
+<td>分题类给出通过数 / 可判定数和实际样本量。另报未完成与格式错误。显示跨题类汇总时保持题目构成固定</td>
+</tr>
+<tr>
+<td>效率</td>
+<td>首个有效内容耗时、总时长、输入和输出用量、推理用量、重试分别展示。字段缺失显示未知，严禁按零计算</td>
+</tr>
+<tr>
+<td>一致性</td>
+<td>账号匹配、模型名、出站档位和指纹分开显示。网关能证实发送参数，不保证上游按该预算执行</td>
+</tr>
+<tr>
+<td>证据质量</td>
+<td>单题样本、同一模板变体、多轮同题相关性不同。比较图必须显示独立批次数、题类覆盖与无效比例</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>候选预警规则，须用实测校准</strong>。v0.1 只显示事实与历史。v0.2 可先要求至少 5 个健康批次、共 40 道可比核心题且覆盖全部 4 类；近期使用 3 个完整批次共 24 道核心题。低于样本要求时只显示“积累中”。相对健康期的通过率下降至少 20 个百分点，且至少两类同步下降，标记“建议复测”。用一组新的等难度核心题独立复测，复测也达到同一差值及题类条件才标“复测仍偏低”。这仅是产品提示规则，无统计显著性承诺。</p>
+<ul>
+<li>单一题类持续失误单独提示，例如“仅工具参数异常”。传输失败集中时提示接口或额度；多个账号同步偏低时优先检查换版、提示配置、网关或评测器。不能据此声称供应商故意限制某个账号。</li>
+<li>用已知健康账号做 A/A 重复比较，统计每账号每周误报、复测后撤销率、样本缺失和开销。以注入已知错误、档位变化和模拟串号做对照，分开报告人工模拟和真实结果。阈值用校准集确定，再以不同日期和题目种子的留出集验证。</li>
+<li>需要区间估计时按独立批次或模板分组重采样。样本太少时仅展示计数。大量账号、连续重复测试会放大误报，通知前设置去重、冷却和独立复测。没有真实校准结果前不启用自动处置。</li>
+</ul>
+<h2 id="06-配额成本与任务调度">06　配额、成本与任务调度</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th style="text-align: right;">单个账号 × 单个模型 × 单个档位</th>
+<th style="text-align: right;">假定 5 个启用账号各选 1 个支持的模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只读预览</td>
+<td style="text-align: right;">0 次模型请求</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>仅指纹</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>能力快测</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>快测加指纹</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>标准能力套题，后续</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>标准加指纹，后续</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">75</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>预算按实际计划逐项相加</strong>。账号有几种模型和几个推理档位，就分别生成相应的测试目标。以上数字不包括元数据读取、路由回读、用户主动复测或宿主内部重试。假设有 100 个组合，每个组合做三次指纹采样，共需发出 300 次请求，因此默认不提供一键全模型开跑。</p>
+<ul>
+<li>v0.5.2 取消单批请求数和目标数限制，继续按本机日期记录用量。手动检测与定时任务均无每日次数限制。执行前展示预计请求数，保持账号隔离和取消能力，不自动重试付费请求。</li>
+<li>预览显示每题输出上限、估计输入、路由重试导致的额外风险。价格缺失显示“费用未知”。插件请求上限不能代替服务商的硬账单限制。支持请求、Token 和已知价格时的金额约束；硬性金额限制下报价未知则阻止启动。</li>
+<li>发送前按本地时区、批次、账号在同一事务内预留预算。已发出的取消或超时按可能消耗记账；用量缺失保留未知。因崩溃无法确定是否送达的任务禁止自动重放。单次重测创建新记录且关联原任务。</li>
+<li>默认每账号并发 1、全局并发 2。收到 429 或冷却信号时暂停该账号，遵守宿主重试提示。出现认证失败、跨账号尝试或标识冲突时停止受影响目标，绝不自动换号补跑。</li>
+<li>定时模式后置。只有主动加入的固定账号和模型才纳入；宿主服务不在运行时不承诺巡检，恢复后跳过过期任务，避免集中补跑。后台开关、通知通道和预算全部显式配置。</li>
+</ul>
+<h2 id="07-技术实现与数据边界">07　技术实现与数据边界</h2>
+<p><strong>首选独立的 Magpie 侧栏页面插件</strong>。使用 TypeScript、宿主 Bun 运行时、独立 worker、SQLite。开发机以 Node 24 运行纯逻辑和模拟网关测试，官方 Bun 1.5.0 做打包、插件生命周期和数据库复验。Dubias 文档要求 TypeScript SDK 使用 Node 22+ 或 Bun 1.5.0+，安装时做能力检查。先不依赖 Python，不修改宿主或 Wisp Hub。</p>
+<pre class="text"><code>侧栏页面 → 官方 bridge 启动与配对 → 仅本机可用的页面服务
+                                    ├── 账号目录、计划与预算
+                                    ├── 队列 → 网关适配器 → 路由核对
+                                    ├── 测试题生成与判分 → 离线指纹引擎
+                                    └── SQLite → 脱敏报告与历史</code></pre>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>计划模块</th>
+<th>输入与职责</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host/</code> 与 <code>page/</code></td>
+<td>声明 <code>magpie.page.service</code>，宿主入口只启停 worker，页面等待 bridge 就绪后在官方沙箱约束内导航</td>
+<td>启停两轮、端口冲突、窗口重开、主题、按钮和取消在真实桌面验证</td>
+</tr>
+<tr>
+<td><code>gateway/</code></td>
+<td>目录规范化、协议编解码、逐次指定账号、流式读完、路由回读</td>
+<td>模拟同名账号、乱序、限流、受限权限、输出截断和回退</td>
+</tr>
+<tr>
+<td><code>runs/</code></td>
+<td>计划快照、任务去重、并发、取消、预算、结算</td>
+<td>双击不重复发包，崩溃恢复不重复扣费，按账号暂停</td>
+</tr>
+<tr>
+<td><code>probes/</code></td>
+<td>题目生成、答案求解、评分、版本迁移、指纹 SDK 适配</td>
+<td>固定种子金样本、差异求解、SDK 与离线参考输出比对</td>
+</tr>
+<tr>
+<td><code>store/</code> 与 <code>reports/</code></td>
+<td>SQLite 迁移、历史聚合、基线、脱敏导出</td>
+<td>版本升级、删除、泄露检查、关闭 worker 后无残留锁</td>
+</tr>
+<tr>
+<td><code>ui/</code></td>
+<td>账号表、计划试算、实时进度、单项证据、历史对比</td>
+<td>模拟 100 个账号与长历史，主界面始终可切换，真实宿主确认</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="服务接口草案">服务接口草案</h3>
+<p>下列路径均是<strong>插件内部拟建接口</strong>，与 Magpie 自有的 <code>/v1/</code> 区分。浏览器不持有宿主密钥和原始 pin。服务只允许预定义操作，不能透传任意网址、请求头或命令。</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/catalog</code></td>
+<td>返回脱敏账号、可选模型、限制、目录版本与短期目标引用</td>
+</tr>
+<tr>
+<td><code>POST /api/plans</code></td>
+<td>请求携带选中引用、档位、测试包和上限；响应列出冻结的目标、跳过原因、预计消耗、过期时间和计划编号。无模型调用</td>
+</tr>
+<tr>
+<td><code>POST /api/runs</code></td>
+<td>携带计划编号和幂等键。启动前重查目录及预算，条件变化返回冲突并重新试算</td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}</code></td>
+<td>增量返回任务、证据状态、实际消耗和进度。只读断线重连不重复触发</td>
+</tr>
+<tr>
+<td><code>POST /api/runs/{id}/cancel</code></td>
+<td>支持整批或指定账号。终止待发和本地在途请求，标明可能产生的消耗</td>
+</tr>
+<tr>
+<td><code>GET /api/history</code> 与 <code>GET /api/reports/{id}</code></td>
+<td>按内部账号引用、条件和时间筛选，默认只提供脱敏摘要与排除原因</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="数据与隐私">数据与隐私</h3>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>最少记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>targets</code></td>
+<td>不可逆本地引用、供应商、账号类型、模型、档位、协议、条件版本和停用时间</td>
+</tr>
+<tr>
+<td><code>runs / items</code></td>
+<td>批次、计划、幂等键、测试版本、种子、目标引用、题号、尝试次数、任务状态</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>本地路由关联摘要、目标与实际账号是否一致、出站模型和档位、传输状态、计分原因、有效样本数、耗时和用量</td>
+</tr>
+<tr>
+<td><code>fingerprints</code></td>
+<td>SDK 版本、参考库指纹、挑战版本、有效数、候选和库内校准状态</td>
+</tr>
+<tr>
+<td><code>baselines</code></td>
+<td>条件分组键、参考窗口、入选批次、题类计数、阈值版本、冻结和重设记录</td>
+</tr>
+<tr>
+<td><code>budget_events</code></td>
+<td>预留与结算、请求数、Token、可用时的金额与价格版本、未知消耗标志</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议明细保留 30 天、聚合保留 180 天，可按账号立即清理并使依赖的基线失效。默认不存原始题答、完整路由、用户邮箱、登录标识、API 密钥、认证头、异常原文、思维链或个人对话。只保留可重建合成题目的种子、判定事实与版本；无原文时无法事后重新分析数字序列，需重新采样。导出用报告内临时编号，默认不跨报告关联个人。</p>
+<p>后台只监听回环地址，验证 Host、短期会话与请求来源，禁止将弱化的 CORS 或单独的 Origin 当作身份校验。宿主 iframe 可能为不透明来源，页面令牌不进入查询参数或日志。端口冲突不得访问未知服务。响应视为不可信数据，按文本呈现，拒绝执行脚本。宿主和供应商可能另行记录请求，本插件的保存设置只约束其自有数据。</p>
+<h2 id="08-分阶段开发和放行标准">08　分阶段开发和放行标准</h2>
+<p>以下为单人开发工作量估计，按可测试的增量分段，不含等待真实样本积累、上游接口变更和发布审核时间。工期在 M0 结束后按实测修订。</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">预计人日</th>
+<th>交付内容</th>
+<th>进入下一阶段前的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0　账号归属可行性</td>
+<td style="text-align: right;">1–2</td>
+<td>隔离模拟网关、目录适配、固定账号、路由回读和脱敏最小报告</td>
+<td>两个同名账号的多次乱序响应逐条核对；错号、隐藏账号、冷却不误记。确认真实运行时能否回读实际 pin</td>
+</tr>
+<tr>
+<td>M1　手动单测与批测</td>
+<td style="text-align: right;">2–3</td>
+<td>页面、选择和费用预览、排队、取消、快测四题、SQLite</td>
+<td>不点击运行零模型请求。每账号独立结果，取消和重启不重发</td>
+</tr>
+<tr>
+<td>M2　Dubias 和首版交付</td>
+<td style="text-align: right;">2–3</td>
+<td>三题同批共用、参考库快照、独立评分、证据页、导出</td>
+<td>SDK 金样本一致。断网可评分，部分样本不冒充完整。完成真实宿主验收</td>
+</tr>
+<tr>
+<td>M3　能力与统计</td>
+<td style="text-align: right;">3–5</td>
+<td>标准题、分组配对、基线、复测、样本量和覆盖率</td>
+<td>A/A 对照与留出样本报告，已知变化可分辨，误报及成本可回看</td>
+</tr>
+<tr>
+<td>M4　可选巡检</td>
+<td style="text-align: right;">2–3</td>
+<td>主动加入、限额、暂停、冷却、定时、自恢复与本地通知</td>
+<td>超额、休眠、重启、账号关闭和移除都不会误发或重复通知</td>
+</tr>
+<tr>
+<td>研究扩展</td>
+<td style="text-align: right;">单独估算</td>
+<td>隔离编程测试、长程 Agent、多样本 MMD 或分词器诊断</td>
+<td>每项单独评估成本与新增判别力，通过后再放入模式选择</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>首版 M0–M2 约 5–8 人日。</strong> 先完成最小闭环，再投入界面打磨。M0 若无法从某种实际供应商得到可靠账号回读，保留目录与端点诊断，明确标出未核实。不得用“已指定”替代验收，也不能把某一个供应商成功扩大为所有供应商均通过。</p>
+<h3 id="m0-的首个可复现实验">M0 的首个可复现实验</h3>
+<ol type="1">
+<li>在与真实账号隔离的测试配置中建立两个同供应商、同显示名、同模型、不同 ID 的模拟账号。上游分别返回独立标记，测试程序从网关记录和模拟上游收包记录双向核对。</li>
+<li>A、B 各三题交错发送，刻意打乱返回顺序。核对模型、账号、题号、会话、完成状态、实际尝试和结果。随后注入回退、429、空路由、账号隐藏、模型更名、重启和取消。</li>
+<li>每个适配器在实际宿主验证至少一条授权、低成本的合成请求。真实同供应商双账号须有两个可测条目才执行，不自动开启关闭项。按供应商和类型记录验证覆盖范围。</li>
+<li>提交脱敏验证报告和失败样例，展示“目标、网关记录、能否入账、原因”。本机若仍无同供应商双启用账号，该项保持待验，不能把模拟结果写成真实双账号通过。</li>
+</ol>
+<h3 id="交付与验收">交付与验收</h3>
+<ul>
+<li>单元测试覆盖目录解析、评分、预算、判定函数。模拟网关覆盖三种协议的成功、SSE 中断、错号、多次尝试与不可用接口。</li>
+<li>在官方 Bun 与 Node 运行相同纯逻辑样本，人工查看真实 Magpie 桌面侧栏、单次检测、结果回读、脱敏导出和重启后的历史。所有收费验证单独列明目标与上限。</li>
+<li>以<a href="#checks">账号检测验收矩阵</a>为放行清单。只发布已通过的范围，未验证的接口标注实验性。按本地文件夹优先试用，公开发布和远程推送另行决定。</li>
+</ul>
+<h2 id="09-关键来源与待验证事项">09　关键来源与待验证事项</h2>
+<ul>
+<li>Magpie 与本机对应的 <a href="https://github.com/yetone/magpie/blob/v0.1.7325/docs/integrating.md#L14-L68">v0.1.7325 集成文档</a>、<a href="https://github.com/yetone/magpie/blob/v0.1.7325/internal/gateway/accounts_list.go#L12-L65">账号目录实现</a> 和 <a href="https://github.com/yetone/magpie/blob/v0.1.7325/internal/gateway/pinned_account_test.go#L56-L146">指定账号测试</a> 支持目录、pin、关闭项和异常处理设计。</li>
+<li><a href="https://github.com/yetone/magpie/blob/v0.1.7325/internal/gateway/session_route.go#L28-L201">会话路由字段和权限过滤</a>、<a href="https://github.com/yetone/magpie/blob/v0.1.7325/internal/gateway/route_seats.go#L77-L84">账号标识生成</a> 和 <a href="https://github.com/yetone/magpie/blob/v0.1.7325/internal/gateway/session_route_test.go#L86-L125">路由回退测试</a> 说明为何必须等待路由最终状态，不能只看请求头或首条尝试。</li>
+<li><a href="https://github.com/Ikaleio/dubias/blob/fec1f13a4a747eddbe6b787dd07d4d70a6eb5c08/docs/content/docs/principles/index.mdx">Dubias 原理</a>、<a href="https://github.com/Ikaleio/dubias/blob/fec1f13a4a747eddbe6b787dd07d4d70a6eb5c08/docs/content/docs/principles/ranking.mdx">排名与校准</a>和<a href="https://lm.ikale.io/docs/sdk/data">SDK 参考数据</a>限定指纹的解释范围。参考库更新与上游授权需在打包前复核。</li>
+<li><a href="https://github.com/MuiseDestiny/Yuheng/blob/e265814fff00ceb0c0d6e1c1107474ffdf15cf33/source/magpie/catalog.mjs#L98-L111">玉衡账号适配</a>、<a href="https://github.com/MuiseDestiny/Yuheng/blob/e265814fff00ceb0c0d6e1c1107474ffdf15cf33/source/magpie/fingerprint.mjs#L64-L112">数字采样</a>和<a href="https://github.com/MuiseDestiny/Yuheng/blob/e265814fff00ceb0c0d6e1c1107474ffdf15cf33/source/magpie/ranking.mjs#L54-L140">排名逻辑</a>用于比较同批挑战、评分及账号聚合差异。</li>
+<li>后续参照 <a href="https://github.com/lu666by/whichmodel/blob/c28de932a1be88c512e64dffb11e33b2e6952de6/src/whichmodel/equality.py#L193-L226">WhichModel 双样本检验</a> 与 <a href="https://arxiv.org/abs/2410.20247">ICLR 2025 论文</a>。检出分布差异不能断言哪一侧更强。</li>
+</ul>
+<p><strong>当前未决事实</strong>包括各供应商真实回读字段的完整性、真实同供应商双账号的覆盖、不同题型区分度、上游实际计费与误报率。其余预算、窗口、阈值、项目名和工期均为建议初值。</p></article><article id="checks"><h1 id="账号检测验收矩阵">账号检测验收矩阵</h1>
+<p>对应<a href="#top">开发方案</a> v0.1。每项验收记录宿主与插件版本、适配器、输入夹具版本、实际请求数、通过与否和脱敏证据。下列为计划用例，尚未执行插件测试。M0–M2 需完成 A、B、C 表中的适用项，D 表跟随后续版本。生产环境的支持声明按供应商和协议分别填写。</p>
+<h2 id="a-账号发现与逐次归属">A　账号发现与逐次归属</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>输入或故障</th>
+<th>必须看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>同供应商、同模型、同显示名的 A/B 各发 3 题，返回次序打乱</td>
+<td>网关收到 6 个不同 session；每次的目标、网关尝试、模拟上游标记、入库记录四者一致，A、B 各 3 条</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>登录账号与 API Key 同名，不同供应商局部 ID 相同</td>
+<td>行、历史、预算、导出互不合并；不得依赖额度接口枚举</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>账号改名、目录重排、换密钥、移除后再添加</td>
+<td>前两者保留同一 ID 的历史。新 ID 另起历史，旧目标不自动重定向</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>混入中文、空格、百分号的 pin</td>
+<td>使用宿主原值编码一次。测试端收到预期标识，无法解析时明确错误并停止</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>账号标识缺失、同 pin 冲突、无模型、模型不属于当前账号</td>
+<td>在预览列出每项原因，相关目标发包数为零</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>full 目录成功、仅支持 models=1、授权受限、目录 403</td>
+<td>前两者规范化一致。权限受限时显示可见范围，403 不切换凭据或猜测账号</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>关闭账号在网关中仍能被指定</td>
+<td>默认单批、全选和定时均不发送。仅独立确认的单次手测可以尝试，前后开关不变</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>计划创建后 A 被移除、关闭或换模型</td>
+<td>启动前拒绝过期计划。运行中停止受影响目标，不回退到 B，不加入新账号</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>A 的请求由 B 成功作答，或先 A 后 B / 先 B 后 A</td>
+<td>都判路由不符，A、B 的能力统计都不变，暂停受影响目标，保留错误原因</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>route 初始为空、尝试结束但 route.done 仍为假、之后完成</td>
+<td>等到最终完成再评分；超时仅记未核实，模型请求仍为一次</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>权限遮蔽账号字段，或仅有 who、order、served 而无有效 tries</td>
+<td>不使用昵称或候选顺序补证，归属未核实，不计分</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>复用错误会话、错误路由 ID、丢失成功尝试、返回响应截断</td>
+<td>无可信计分。保留不同原因，网关路由 ID 超过 JS 安全整数时仍能精确识别</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>同一账号内重试一次后成功，所有尝试均为同账号同模型</td>
+<td>只计一个题目；单列尝试次数，剔除出首发性能统计，核算已知消耗</td>
+</tr>
+<tr>
+<td>A14</td>
+<td>账号匹配但实际档位变更、协议被改写、上游型号缺失</td>
+<td>参数冲突与字段未知分开，禁止混入已确认条件的基线，不能推断上游内部预算</td>
+</tr>
+<tr>
+<td>A15</td>
+<td>暂停账号返回 429、未知账号返回 404、认证失败</td>
+<td>不记能力错误。失败账号不重试，其他账号继续，无自动解封或换号</td>
+</tr>
+<tr>
+<td>A16</td>
+<td>自动路由、路由组、一个密钥后的上游私有池</td>
+<td>账号模式不允许组 ID；只声明 Magpie 可核对的粒度，不将一个 Key 展开成虚构账号</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b-评分与指纹">B　评分与指纹</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>输入或故障</th>
+<th>必须看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>把同一个种子交给两个账号再交换先后顺序</td>
+<td>题目和期望相同，样本内容与路由独立。换种子后题目可变化但能重现</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>组合题用 1,000 个固定种子离线比对两个独立求解器</td>
+<td>对全部入选题答案一致。分歧题阻止入库并保留复现种子</td>
+</tr>
+<tr>
+<td>B03</td>
+<td>答案为 21，测试 21、121、210、否定后改口、空答和传输中断</td>
+<td>正确整数通过，子串与改口不通过。无输出和传输异常分别归类</td>
+</tr>
+<tr>
+<td>B04</td>
+<td>逻辑多解、JSON 正确但内容错误、聚合漏组、合法但不遵循格式</td>
+<td>多解按约束评分；语义与格式分别记录，禁止只做关键词命中</td>
+</tr>
+<tr>
+<td>B05</td>
+<td>A、B 共用三道数字题，B 的第二题回读账号不符</td>
+<td>A 的评分独立完成。B 不获得完整匹配结论，不能向 A 借样本</td>
+</tr>
+<tr>
+<td>B06</td>
+<td>对同一版本 SDK 与数据，使用已知三样本金样本及 1、2 条部分样本</td>
+<td>完整样本的排名和状态与 SDK 一致。部分样本按实际有效数显示，不报告完整身份结论</td>
+</tr>
+<tr>
+<td>B07</td>
+<td>未收录型号、无校准概率、前两名差距过小、输出像规则序列</td>
+<td>按原因显示不确定，无误导性红绿结论；不能触发能力退化</td>
+</tr>
+<tr>
+<td>B08</td>
+<td>断网、无参考库、数据校验失败、批次中途要求换库</td>
+<td>有本地库时离线评分，无库时拒绝指纹采样且保留快测，坏包不覆盖旧库，批次版本不变化</td>
+</tr>
+<tr>
+<td>B09</td>
+<td>两批正确性相同但耗时、计费和 Token 不同</td>
+<td>任务得分完全相同，效率单独变化。未知用量不显示成免费</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c-成本界面与隐私">C　成本、界面与隐私</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>输入或故障</th>
+<th>必须看到的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01</td>
+<td>8 条模拟记录中 5 启用、3 关闭，每个启用项勾选 1 模型</td>
+<td>只读预览不发模型请求。指纹 15、快测 20、合并 35。确认后可在同批执行全部 35 次</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>同批 31 个账号，每个账号 4 次快测，重复触发同一个计划</td>
+<td>同批只派发一次，无故障时完成 124 个请求，保留账号串行与跨账号并发控制</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>单账号取消、整批取消、进程中断、网络超时、重启</td>
+<td>未发送项释放预算。在途项记录可能消耗，重启不自动重放，取消后的迟到结果不进入基线</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>两种协议及流式终止，第三种 Messages 单列能力验收</td>
+<td>各自独立验证协议请求、结束事件、错误解析、用量与账号字段。未验证组合不得标成已支持</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>模拟回复和错误含测试邮箱、认证头、原始 pin、HTML 片段</td>
+<td>本地页面不执行内容；数据库、日志、导出和 UI 报错不出现测试隐私标记。只显示允许的脱敏标签</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>真实 Magpie 窗口打开、重开、端口冲突、主题切换、长列表</td>
+<td>侧栏可用、选项和按钮有效、主窗口可操作，冲突提示清楚。查看历史不触发检测</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>脱敏导出后重新读取报告，按账号清理</td>
+<td>任务数、可判数、排除原因与界面一致，清理后相关历史与基线不可再被使用</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>真实宿主合成单题，最好同供应商双账号</td>
+<td>逐条核对选择、实际尝试和费用。列出已通过的供应商 × 账号类型 × 协议。无法安排的组合标未验</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>X-Magpie-Session 乱序、回环地址异常、服务未配对</td>
+<td>不向未知服务发送请求，错误 session 不接受，未配对不能启动模型调用</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d-后续验收">D　后续验收</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>实验</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>同账号同参数 A/A，独立批次和留出题</td>
+<td>记录误报、覆盖率、耗费和告警撤销率，校准结果与验证结果分开</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>注入单一题类错误、两类退化、批量 429、指纹候选变化</td>
+<td>分别显示专项异常、建议复测、接口问题、指纹线索。样本不足不生成下降结论</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>多次低分、题库升级、参考数据更新、推理档位切换</td>
+<td>健康参考期不被覆盖。题库和参数变化分组；指纹库更新不重置无关能力分数</td>
+</tr>
+<tr>
+<td>D04</td>
+<td>主动开启巡检后，宿主退出、休眠、跨日和当日累计超过 60 次</td>
+<td>不追补过期批次，按时执行仍获授权的目标。跨午夜继续运行并分别计数</td>
+</tr>
+<tr>
+<td>D05</td>
+<td>Agent、编程和 MMD 专题</td>
+<td>各模块独立开关及计费。隔离不可用时不能执行生成代码。行为差异不直接转换为能力下降</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>停止放行条件</strong>。任何错号计分、未选择的模型调用、静默切换账号、身份泄露、取消后重放、已知超额仍派发，都阻止该版本进入真实巡检。发现未知供应商字段先降低支持声明，不用总体通过率掩盖未验范围。</p></article></main>
+<script>
+const $=id=>document.getElementById(id);
+const controls=['n','m','e'].map($);
+let cost=4;
+function refresh(){
+ const valid=controls.every(x=>x.validity.valid&&x.value!==''&&Number.isSafeInteger(x.valueAsNumber));
+ const [a,b,c]=controls.map(x=>x.valueAsNumber);
+ const value=a*b*c*cost;
+ $('result').classList.toggle('warn',!valid);
+ $('count').textContent=valid?value.toLocaleString('zh-CN')+' 次请求':'请检查输入';
+ $('formula').textContent=valid?[a,b,c,cost].join(' × '):'请在输入范围内填写正整数';
+ $('verdict').textContent=valid?'按每批预计请求数确认执行，费用以供应商为准。':'';
+}
+controls.forEach(x=>x.oninput=refresh);
+const buttons=[...document.querySelectorAll('#modes button')];
+for(const b of buttons){b.setAttribute('aria-pressed',b.classList.contains('chosen'));b.onclick=()=>{for(const other of buttons){other.classList.toggle('chosen',b===other);other.setAttribute('aria-pressed',b===other)}cost=Number(b.dataset.count);refresh();};}
+refresh();
+const links=[['try','请求量试算'],...Array.from(document.querySelectorAll('#plan h2'),(h,i)=>{h.id='p'+i;return [h.id,h.textContent]}),['checks','10　账号检测验收矩阵']];
+for(const [id,name] of links){const a=document.createElement('a');a.textContent=name;a.href='#'+id;$('nav').append(a)}
+const items=Array.from($('nav').children);
+function track(){let index=0;links.forEach(([id],i)=>{if($(id).getBoundingClientRect().top<150)index=i});items.forEach((a,i)=>a.classList.toggle('active',index===i));}
+addEventListener('scroll',track,{passive:true});track();
+</script></body></html>

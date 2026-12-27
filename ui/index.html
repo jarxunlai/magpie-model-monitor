@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>模型质量监测</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main id="main">
+      <header class="strip">
+        <nav class="seg" aria-label="模型质量监测">
+          <button data-tab="accounts">账号检测</button><button data-tab="plans">定时任务</button>
+          <button data-tab="records">检测记录<span id="alertCount" hidden></span></button
+          ><button data-tab="library">指纹库</button>
+        </nav>
+        <div class="row small">
+          <span id="budget">读取中…</span
+          ><button id="refresh" aria-label="刷新账号与记录" title="刷新账号与记录" class="icon"></button>
+        </div>
+      </header>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="running" hidden></div>
+      <section id="accounts" class="tab">
+        <div class="strip toolbar">
+          <div class="row">
+            <h1>账号</h1>
+            <select id="supplier" aria-label="筛选供应商"></select
+            ><select id="stateFilter" aria-label="筛选状态">
+              <option value="all">全部状态</option>
+              <option value="on">已启用</option>
+              <option value="off">已关闭</option>
+              <option value="pending">待复核</option>
+            </select>
+          </div>
+          <div class="row">
+            <label class="search"
+              ><input
+                type="search"
+                id="search"
+                placeholder="查找供应商、账号或模型"
+                aria-label="搜索账号" /></label
+            ><button id="multi">批量检测</button>
+          </div>
+        </div>
+        <div id="accountRows"></div>
+        <div class="strip foot">
+          <span id="caption"></span><button class="link" id="sources">数据来源与准确率</button>
+        </div>
+        <div id="batch" class="strip sticky" hidden></div>
+      </section>
+      <section class="tab" id="records" hidden>
+        <div class="strip toolbar">
+          <div class="seg" id="recordFilter">
+            <button data-filter="all">全部记录</button><button data-filter="pending">待复核</button
+            ><button data-filter="scheduled">定时检测</button>
+          </div>
+          <select id="who" aria-label="按账号查找记录"></select>
+        </div>
+        <div id="history"></div>
+      </section>
+      <section class="tab" id="plans" hidden>
+        <div class="strip toolbar">
+          <div class="row">
+            <h1>定时任务</h1>
+            <span id="zone" class="small"></span>
+          </div>
+          <button class="primary" id="newPlan">新建定时任务</button>
+        </div>
+        <div id="tasks"></div>
+        <p class="foot">按本机时间执行。需要 Magpie 在运行，错过的时间不补发。暂停或删除仅影响后续批次。</p>
+      </section>
+      <section class="tab" id="library" hidden><div id="source"></div></section>
+    </main>
+    <div id="veil" hidden>
+      <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="strip sheetTop">
+          <h2 id="sheetTitle"></h2>
+          <button id="close" aria-label="关闭" class="icon"></button>
+        </div>
+        <div id="content"></div>
+        <div id="error" hidden role="alert"></div>
+        <div id="actions" class="strip"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

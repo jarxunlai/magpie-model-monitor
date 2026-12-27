@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-25",
+  "scope": "对同一份公开留出回答用 lmfpd-sdk 0.4.0 离线重排。比较两版数据文件，未运行 CPA 宿主、原生插件、真实凭证或真实业务。",
+  "inputs": {
+    "candyEval": "042c69b946d6a05345b3974617aac121426b3461",
+    "guard": "2e5a9b9e097ae13931038df278fec8edbe9ce2b9",
+    "dubias": "fec1f13a4a747eddbe6b787dd07d4d70a6eb5c08",
+    "holdout_id": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0",
+    "holdout_sha256": "53106a0141e2722d60ef57b38b3fce067d2c4a93673d319482f82c1888e2762a"
+  },
+  "olderBank": {
+    "built": "2026-12-18T17:45:14.810Z",
+    "modelCount": 84,
+    "hash": "fcb574e118f6ed1a5d60594284125d9fa9c69ff1dc286b7b94fd7bf162646fd2"
+  },
+  "newerBank": {
+    "built": "2026-12-22T07:32:45.044Z",
+    "modelCount": 89,
+    "hash": "3910a6041914fdcee18b55bbd7e210a1d59164087365d81e934023549a8b0a82"
+  },
+  "commonCompleteGroups": {
+    "count": 168,
+    "olderFirstCorrect": 156,
+    "newerFirstCorrect": 156,
+    "sameTopCandidate": 167,
+    "sameTopCandidateWrong": 11,
+    "sameTopCandidateCorrect": 156,
+    "differentTopCandidates_label_old_new": [
+      [
+        "gpt-5.4",
+        "deepseek-v4.1-flash-1017",
+        "kimi-k3.2-flash"
+      ]
+    ]
+  },
+  "newerBankOnlyCompleteGroups": {
+    "count": 10,
+    "firstCorrect": 10,
+    "examples_label_oldCandidate_oldScore_newCandidate": [
+      [
+        "claude-opus-5.6",
+        "claude-fable-5.2",
+        0.27858471395136464,
+        "claude-opus-5.6"
+      ],
+      [
+        "claude-opus-5.6",
+        "claude-fable-5.2",
+        0.8695787686727355,
+        "claude-opus-5.6"
+      ],
+      [
+        "claude-sonnet-5.6",
+        "claude-fable-5.2",
+        0.9509505298946237,
+        "claude-sonnet-5.6"
+      ],
+      [
+        "claude-sonnet-5.6",
+        "claude-fable-5.2",
+        0.9784816921011926,
+        "claude-sonnet-5.6"
+      ],
+      [
+        "mistral-5-flash",
+        "kimi-k3.1-pro",
+        0.33628546193956693,
+        "mistral-5-flash"
+      ],
+      [
+        "mistral-5-flash",
+        "deepseek-v4-flash-0731",
+        0.4990323347791351,
+        "mistral-5-flash"
+      ],
+      [
+        "mistral-5-nano",
+        "deepseek-v4-pro",
+        0.8232948973884273,
+        "mistral-5-nano"
+      ],
+      [
+        "mistral-5-nano",
+        "mimo-v2.6-flash",
+        0.3183021064139125,
+        "mistral-5-nano"
+      ],
+      [
+        "kimi-k3.2-flash",
+        "deepseek-v4-flash-0731",
+        0.5349405046801072,
+        "kimi-k3.2-flash"
+      ],
+      [
+        "kimi-k3.2-flash",
+        "deepseek-v4.1-flash",
+        0.3125675948200303,
+        "kimi-k3.2-flash"
+      ]
+    ]
+  },
+  "fullNewerBank": {
+    "groups": 178,
+    "firstCorrect": 166,
+    "sharedExcluded": 4,
+    "unmergedCurrentRules": {
+      "n": 174,
+      "hit": 162,
+      "wrong": 12
+    },
+    "unmergedCurrentRulesPlus90Percent": {
+      "n": 154,
+      "hit": 150,
+      "wrong": 4
+    },
+    "rankingAt90IncludingShared": {
+      "n": 158,
+      "hit": 154,
+      "wrong": 4
+    },
+    "rankingAt95IncludingShared": {
+      "n": 152,
+      "hit": 151,
+      "wrong": 1
+    }
+  }
+}

@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.sqlite*
+*.db*
+*.log
+.env*
+.local/
+tmp/
+.worktrees/
+*.tgz
+*.zip
+reports/
+
+# Local task handoffs, installation notes, real run exports and credentials
+/docs/ai_context/
+/docs/*CPA逐账号检测优化方案.md
+/docs/experiments/*-fingerprint.json
+*.token
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+plugins.json
+providers.json
+gateway.json
+*.bak

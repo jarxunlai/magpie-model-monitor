@@ -1,0 +1,48 @@
+{
+  "name": "magpie-model-monitor",
+  "version": "0.5.2",
+  "private": true,
+  "type": "module",
+  "description": "Magpie 逐账号路由核实、模型质量检测与本地数字指纹",
+  "main": "dist/index.js",
+  "magpie": {
+    "name": "Model Monitor",
+    "summary": {
+      "zh": "核对账号路由，支持多轮指纹、能力测试、分词器探测和定时任务。每日检查公共库更新，手动切换。检测消耗模型额度。",
+      "en": "Per-account probes, verified gateway routes and offline numeric fingerprint matching. Manual and opt-in scheduled runs use model quota."
+    },
+    "page": {
+      "title": "Model Monitor",
+      "titles": {
+        "zh": "模型质量监测",
+        "zh-TW": "模型品質監測"
+      },
+      "file": "page/index.html",
+      "service": {
+        "port": 4399,
+        "option": "port"
+      },
+      "keepAlive": true,
+      "icon": "mark.svg"
+    },
+    "permissions": [
+      "providers:list"
+    ]
+  },
+  "scripts": {
+    "build": "tsc && node scripts/bank.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "node dist/cli.js serve",
+    "catalog": "node dist/cli.js list",
+    "demo": "node dist/cli.js demo"
+  },
+  "dependencies": {
+    "lmfpd-data": "0.0.1797940686959",
+    "lmfpd-sdk": "0.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}

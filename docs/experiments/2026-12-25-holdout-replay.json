@@ -1,0 +1,81 @@
+{
+  "bankDate": "2026-12-22T07:32:45.044Z",
+  "sha256": "3910a6041914fdcee18b55bbd7e210a1d59164087365d81e934023549a8b0a82",
+  "models": 89,
+  "testSet": "holdout-1eae36fa-5cae-46c5-ac47-877414c628f0",
+  "sampleFileHash": "53106a0141e2722d60ef57b38b3fce067d2c4a93673d319482f82c1888e2762a",
+  "upstreamInsufficient": 178,
+  "groups": 180,
+  "complete": 178,
+  "hit": 166,
+  "top3": 174,
+  "firstComplete": 109,
+  "firstHit": 101,
+  "high": 152,
+  "highMiss": 1,
+  "agreement": 178,
+  "missing": 2,
+  "other": 0,
+  "examples": [
+    {
+      "label": "glm-5.3-flashx",
+      "top": "glm-5.3-flash",
+      "p": 0.9793183189798118
+    }
+  ],
+  "reference": {
+    "upstreamBankHash": "1968cc40427d4f6b437c7630975fe60e58eb010bd53ae15e325bf34eaaae7899",
+    "families": 17,
+    "total": 4285,
+    "minPerModel": 36,
+    "maxPerModel": 216,
+    "sources": {
+      "openrouter/unknown": 324,
+      "oaipro": 144,
+      "openrouter/anthropic": 357,
+      "mono": 400,
+      "openrouter/moonshotai": 36,
+      "kimi-code-subscription": 108,
+      "openrouter/xai": 36,
+      "openrouter/xiaomi/fp8": 144,
+      "stepfun-api": 36,
+      "openrouter/openai": 576,
+      "openrouter/z-ai/fp8": 72,
+      "openrouter/deepseek": 144,
+      "openrouter/novita": 144,
+      "openai/direct": 252,
+      "openrouter/seed/fp8": 108,
+      "openrouter/alibaba": 144,
+      "openrouter/meta": 108,
+      "openrouter/moonshotai/mxfp4": 36,
+      "openrouter/google-ai-studio": 324,
+      "openrouter/minimax": 72,
+      "openrouter/google-vertex/us": 216,
+      "openrouter/google-vertex/global": 216,
+      "openrouter/tencent/fp4": 36,
+      "openrouter/tencent/fp8": 36,
+      "z-ai-coding-plan-subscription": 36,
+      "devin-cli-subscription": 36,
+      "openrouter/stepfun/fp8": 36,
+      "openrouter/amazon-bedrock/global": 36,
+      "openrouter/mistral/zdr": 72
+    },
+    "openRouter": 3273,
+    "examples": [
+      {
+        "id": "gpt-5.6-luna",
+        "sources": {
+          "openai/direct": 36
+        },
+        "groups": 2
+      },
+      {
+        "id": "gpt-6.3-astra",
+        "sources": {
+          "openrouter/openai": 108
+        },
+        "groups": 2
+      }
+    ]
+  }
+}
